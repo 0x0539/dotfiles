@@ -26,14 +26,49 @@ return {
       },
       mappings = {
         n = {
-          -- Fuzzy finding via snacks.nvim's picker (AstroNvim's default finder;
-          -- the template no longer ships Telescope).
+          -- Fuzzy finding via fzf-lua (ibhagwan/fzf-lua, from astrocommunity).
           -- These mirror the old vim-plug/fzf muscle memory; delete if unwanted.
           -- AstroNvim's native maps also work: <Leader>ff (files), <Leader>fw (grep in files).
-          ["<C-f>"] = { function() require("snacks").picker.files() end, desc = "Find files" },
-          ["<C-g>"] = { function() require("snacks").picker.grep() end, desc = "Live grep (find in files)" },
+          ["<C-f>"] = { function() require("fzf-lua").files() end, desc = "Find files" },
+          ["<C-g>"] = { function() require("fzf-lua").live_grep_native() end, desc = "Live grep (find in files)" },
         },
       },
+    },
+  },
+
+  -- fzf-lua defaults to fd/rg without `--hidden`, so dotfiles like `.github`
+  -- never show up in files/live-grep. Opts here merge into the astrocommunity
+  -- fzf-lua spec (lua/community.lua), since lazy.nvim deep-merges opts tables
+  -- across specs for the same plugin.
+  {
+    "ibhagwan/fzf-lua",
+    opts = {
+      files = {
+        fd_opts = [[--color=never --type f --type l --hidden --exclude .git --exclude .jj]],
+      },
+      grep = {
+        rg_opts = [[--column --line-number --no-heading --color=always --smart-case --hidden -g "!.git"]],
+      },
+    },
+  },
+
+  {
+    "nvim-telescope/telescope.nvim",
+    enabled = true, -- Override the fzf-lua community pack's Telescope disable.
+    cmd = "Telescope",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<Leader>?", function() require("telescope.builtin").keymaps() end, desc = "Search keymaps" },
+    },
+    opts = {},
+  },
+
+  {
+    "NeogitOrg/neogit",
+    cmd = "Neogit",
+    dependencies = { "ibhagwan/fzf-lua" },
+    keys = {
+      { "<Leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit" },
     },
   },
 
