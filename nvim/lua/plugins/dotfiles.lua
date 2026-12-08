@@ -26,10 +26,7 @@ return {
       },
       mappings = {
         n = {
-          -- Both keys drive the REAL fzf binary via fzf-lua (spec'd below), NOT
-          -- snacks.picker -- snacks' own matcher was too strict. AstroNvim v6
-          -- dropped Telescope entirely, so `telescope.builtin` no longer exists;
-          -- its native <Leader>ff / <Leader>fw still use snacks and are untouched.
+          -- Both keys use the fzf binary via fzf-lua.
           --
           -- fzf query syntax applies to both:
           --   foo bar   AND (both terms, fuzzy)   'foo  exact
@@ -73,8 +70,34 @@ return {
         "default", -- fzf-lua's default profile
         fzf_bin = fzf_bin,
         winopts = { height = 0.85, width = 0.85, preview = { layout = "vertical" } },
+        files = {
+          fd_opts = [[--color=never --type f --type l --hidden --exclude .git --exclude .jj]],
+        },
+        grep = {
+          rg_opts = [[--column --line-number --no-heading --color=always --smart-case --hidden -g "!.git"]],
+        },
       }
     end,
+  },
+
+  {
+    "nvim-telescope/telescope.nvim",
+    enabled = true, -- Override the fzf-lua community pack's Telescope disable.
+    cmd = "Telescope",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<Leader>?", function() require("telescope.builtin").keymaps() end, desc = "Search keymaps" },
+    },
+    opts = {},
+  },
+
+  {
+    "NeogitOrg/neogit",
+    cmd = "Neogit",
+    dependencies = { "ibhagwan/fzf-lua" },
+    keys = {
+      { "<Leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit" },
+    },
   },
 
   -- == Add your own plugins below, the AstroNvim/lazy way ==

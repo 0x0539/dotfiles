@@ -30,5 +30,5 @@ format_path() {
 
 # Set the prompt with all required elements
 setopt PROMPT_SUBST
-PROMPT='${MAGENTA}[%D{%I:%M:%S %p}]${RESET}${YELLOW}${vcs_info_msg_0_}${RESET} ${CYAN}$(format_path)${RESET}${WHITE}$ ${RESET}'
+PROMPT='${GREEN}${VENV_PROMPT}${RESET}${MAGENTA}[%D{%I:%M:%S %p}]${RESET}${YELLOW}${vcs_info_msg_0_}${RESET} ${CYAN}$(format_path)${RESET}${WHITE}$ ${RESET}'
 
